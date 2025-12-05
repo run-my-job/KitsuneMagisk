@@ -1,16 +1,11 @@
 name: Magisk CI
 
-on:
-  push:
-    branches: 
-      - dev
-      - kitsune
-  workflow_dispatch:
+on: push
 
 jobs:
   build:
     name: Build Magisk artifacts
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     env:
       SCCACHE_DIRECT: false
     strategy:
@@ -51,7 +46,7 @@ jobs:
 
   test:
     name: Test on API ${{ matrix.api }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: build
     strategy:
       fail-fast: false
